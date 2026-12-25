@@ -20,7 +20,8 @@ const builds = {
   'carbon-aux2-minimal': ['rustbeta_aux02_build', 'Minimal'],
   'carbon-aux3': ['rustbeta_aux03_build', 'Debug'],
   'carbon-aux3-minimal': ['rustbeta_aux03_build', 'Minimal'],
-  'carbon-ferrite': ['ferrite_new_engine_build', 'Debug.Ferrite'],
+  // Carbon now publishes Ferrite builds alongside the Rust beta release.
+  'carbon-ferrite': ['rustbeta_release_ferrite_build', 'Debug.Ferrite'],
 };
 
 async function updateCarbon(startup) {
