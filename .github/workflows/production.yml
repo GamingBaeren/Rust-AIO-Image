@@ -6,6 +6,7 @@ on:
       - production
     paths:
       - games/**
+      - .github/workflows/production.yml
   workflow_dispatch:
 
 jobs:
