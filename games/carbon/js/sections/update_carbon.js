@@ -1,6 +1,5 @@
 const fs = require('node:fs/promises');
 const path = require('node:path');
-const { constants } = require('node:fs');
 const { Info, Success } = require('../helpers/messages');
 const { Check_Modding_Root_Folder } = require('../helpers/modding_root_update');
 const { fetchToFile } = require('../utils/http');
@@ -51,10 +50,9 @@ async function updateCarbon(startup) {
   }
 
   // Disabling framework updates keeps the installed framework in use.
-  if (ferrite) {
-    await fs.access('/home/container/RustCarbonDedicated', constants.X_OK);
-    return startup.replace(/^\.\/RustDedicated(?=\s|$)/, './RustCarbonDedicated');
-  }
+  // Current Ferrite Carbon installs through preload/Carbon.Ferrite.dll and
+  // starts with RustDedicated. RustCarbonDedicated was used by older builds.
+  if (ferrite) return startup;
   const root = process.env.MODDING_ROOT || 'carbon';
   const doorstop = '/home/container/libdoorstop.so';
   const preloader = path.join('/home/container', root, 'managed/Carbon.Preloader.dll');
